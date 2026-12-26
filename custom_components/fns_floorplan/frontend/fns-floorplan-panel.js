@@ -345,6 +345,8 @@ div.modes button.on { background: var(--primary-color, #03a9f4); color: var(--te
 }
 `;
 
+const DRAFT = "fns-floorplan-draft"; // sessionStorage key
+
 class FnsFloorplanPanel extends HTMLElement {
   constructor() {
     super();
@@ -384,11 +386,15 @@ class FnsFloorplanPanel extends HTMLElement {
     window.addEventListener("keydown", this._onKey);
     this._onLeave = (e) => { if (this._dirty) { e.preventDefault(); e.returnValue = ""; } };
     window.addEventListener("beforeunload", this._onLeave);
+    if (this._plan) sessionStorage.removeItem(DRAFT); // only moved in the page: the edits are still here
   }
 
+  // HA drops the panel when another dashboard opens and after 5 minutes in the background,
+  // without asking about unsaved changes: they wait in the tab for the editor to open again
   disconnectedCallback() {
     window.removeEventListener("keydown", this._onKey);
     window.removeEventListener("beforeunload", this._onLeave);
+    try { if (this._dirty && this._plan) sessionStorage.setItem(DRAFT, JSON.stringify(this._plan)); } catch (err) { /* storage full */ }
   }
 
   async _load() {
@@ -419,6 +425,7 @@ class FnsFloorplanPanel extends HTMLElement {
     this._undo = [];
     this._redo = [];
     this._last = this._snap();
+    this._restoreDraft();
     this._skeleton();
     this._draw();
     this._form();
@@ -426,6 +433,18 @@ class FnsFloorplanPanel extends HTMLElement {
       this._haLoading = true;
       this._loadHa().then(() => { this._skeleton(); this._draw(); this._form(); });
     }
+  }
+
+  // unsaved changes left by the previous editor in this tab; another rev = the plan was saved elsewhere meanwhile
+  _restoreDraft() {
+    const raw = sessionStorage.getItem(DRAFT);
+    sessionStorage.removeItem(DRAFT);
+    const draft = raw && JSON.parse(raw);
+    if (!draft || draft.rev !== this._plan.rev) return;
+    this._undo.push(this._last);
+    this._plan = draft;
+    this._last = this._snap();
+    this._dirty = true;
   }
 
   // ha-selector / ha-entity-picker are lazy-loaded by HA; the entities card editor pulls them in

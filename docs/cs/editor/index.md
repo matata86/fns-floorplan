@@ -64,7 +64,7 @@ Na macOS používej ++cmd++ místo ++ctrl++.
 
 ## Zpět, vpřed a ukládání
 
-Každá změna jde na zásobník zpět (100 kroků). Revize se nikdy nevrací. Editor tě upozorní, když odcházíš s neuloženými změnami.
+Každá změna jde na zásobník zpět (100 kroků). Revize se nikdy nevrací. Při zavření nebo obnovení karty prohlížeče tě editor upozorní na neuložené změny. Když v Home Assistantu přejdeš jinam, změny zůstanou v téže kartě prohlížeče a po návratu do editoru se obnoví jako neuložené.
 
 **Uložit** zapíše celý půdorys. Každé uložení zvýší revizi plánu `rev`. Editor posílá revizi, kterou načetl, a pokud mezitím někdo uložil novější plán, uložení se odmítne se zprávou o konfliktu: zvol **Zahodit změny**, plán se znovu načte a své úpravy zopakuješ. Viz [Websocket API](../reference/websocket-api.md#revisions-and-conflicts).
 

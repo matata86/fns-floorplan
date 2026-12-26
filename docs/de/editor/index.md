@@ -64,7 +64,7 @@ Auf macOS verwendest du ++cmd++ statt ++ctrl++.
 
 ## Rückgängig, Wiederholen und Speichern
 
-Jede Änderung landet auf dem Rückgängig-Stapel (100 Schritte). Die Revision wird nie zurückgesetzt. Der Editor warnt dich, wenn du mit nicht gespeicherten Änderungen gehst.
+Jede Änderung landet auf dem Rückgängig-Stapel (100 Schritte). Die Revision wird nie zurückgesetzt. Der Editor warnt vor nicht gespeicherten Änderungen, wenn du den Browser-Tab schließt oder neu lädst. Wechselst du in Home Assistant woandershin, bleiben die Änderungen im selben Browser-Tab und sind bei der Rückkehr in den Editor wieder als nicht gespeichert da.
 
 **Speichern** schreibt den gesamten Plan. Jedes Speichern erhöht die Revision `rev` des Plans. Der Editor sendet die Revision, die er geladen hat, und wenn inzwischen jemand einen neueren Plan gespeichert hat, wird das Speichern mit einer Konfliktmeldung abgelehnt: Wähle **Änderungen verwerfen**, um neu zu laden und deine Änderungen zu wiederholen. Siehe [Websocket-API](../reference/websocket-api.md#revisions-and-conflicts).
 

@@ -64,7 +64,7 @@ On macOS use ++cmd++ instead of ++ctrl++.
 
 ## Undo, redo and saving
 
-Every change goes on the undo stack (100 steps). The revision is never undone. The editor warns when you leave with unsaved changes.
+Every change goes on the undo stack (100 steps). The revision is never undone. The editor warns about unsaved changes when you close or reload the browser tab. When you go elsewhere in Home Assistant, the changes stay in the same browser tab and come back as unsaved when you return to the editor.
 
 **Save** writes the whole plan. Every save increases the plan's revision `rev`. The editor sends the revision it loaded, and if someone else saved a newer plan meanwhile, the save is refused with a conflict message: choose **Discard changes** to reload and repeat your edits. See [Websocket API](../reference/websocket-api.md#revisions-and-conflicts).
 
